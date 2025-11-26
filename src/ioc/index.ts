@@ -2,9 +2,10 @@ import IoCContainer from 'ioc-lite';
 import { Logger } from '../services/logger';
 import { HTTP } from '../services/http';
 import { Users } from '../services/users';
-import  {ApiConfig} from '../types';
+import {ApiConfig, Config} from '../types';
 
 type IoCResources = {
+  config: Config;
   apiConfig: ApiConfig;
   logger: typeof Logger;
   user: typeof Users;

@@ -1,8 +1,8 @@
 import { ioc } from './ioc';
-import { Users } from './services/users';
 import { User } from "./types";
 
-const renderUsers = async (usersService: Users) => {
+const renderUsers = async () => {
+  const usersService = ioc.resolve('user');
   const users = await usersService.getUsers();
   const listNode = document.getElementById('users-list');
 
@@ -14,12 +14,15 @@ const renderUsers = async (usersService: Users) => {
 };
 
 const app = async () => {
+  const config = (window as any).__CONFIG__;
+  delete (window as any).__CONFIG__;
+
+  ioc.register('config', config);
+
   const logger = ioc.resolve('logger');
-  const usersService = ioc.resolve('user');
   logger.info('Page is loaded.');
 
-
-  await renderUsers(usersService);
+  await renderUsers();
 };
 
 window.onload = app;
