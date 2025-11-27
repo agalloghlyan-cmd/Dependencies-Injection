@@ -17,7 +17,7 @@ const app = async () => {
   const config = (window as any).__CONFIG__;
   delete (window as any).__CONFIG__;
 
-  ioc.register('config', config);
+  ioc.register('apiConfig', config.api);
 
   const logger = ioc.resolve('logger');
   logger.info('Page is loaded.');

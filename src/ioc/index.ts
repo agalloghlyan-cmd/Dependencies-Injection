@@ -2,10 +2,9 @@ import IoCContainer from 'ioc-lite';
 import { Logger } from '../services/logger';
 import { HTTP } from '../services/http';
 import { Users } from '../services/users';
-import {ApiConfig, Config} from '../types';
+import { ApiConfig } from '../types';
 
 type IoCResources = {
-  config: Config;
   apiConfig: ApiConfig;
   logger: typeof Logger;
   user: typeof Users;
@@ -19,6 +18,5 @@ export interface IConfig {
 
 export const ioc = new IoCContainer<IoCResources>();
 ioc.registerClass('http', HTTP);
-ioc.register('apiConfig', (window as any).__CONFIG__.api);
 ioc.registerClass('user', Users);
 ioc.registerClass('logger', Logger);
